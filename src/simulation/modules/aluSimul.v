@@ -1,4 +1,4 @@
-module alu (
+module aluSimul (
     oc, a, b, f
 );
 

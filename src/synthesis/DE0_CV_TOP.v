@@ -75,25 +75,82 @@ module DE0_CV_TOP(input CLOCK2_50,
     //  REG/WIRE declarations
     // ==  ==  ==  ==  ==  ==  ==  ==  ==  ==  ==  ==  ==  ==  ==  ==  == 
     
-    assign {HEX3, HEX2} = 14'h3FFF;
+    //assign {HEX3, HEX2} = 14'h3FFF;
+
+    wire SW9_deb;
+    wire SW9_red;
+
+    wire SW8_deb;
+    wire SW8_red;
+
+    wire SW7_deb;
+    wire SW7_red;
+
+    wire SW6_deb;
+    wire SW6_red;
+
+    wire SW5_deb;
+    wire SW5_red;
+
+    wire SW4_deb;
+    wire SW4_red;
+
+    wire SW3_deb;
+    wire SW3_red;
+
+    wire SW2_deb;
+    wire SW2_red;
+
+    wire SW1_deb;
+    wire SW1_red;
+
+    wire SW0_deb;
+    wire SW0_red;
 
     // ==  ==  ==  ==  ==  ==  ==  ==  ==  ==  ==  ==  ==  ==  ==  ==  == 
     //  Structural coding
     // ==  ==  ==  ==  ==  ==  ==  ==  ==  ==  ==  ==  ==  ==  ==  ==  == 
+
+    // debouncer deb9(.clk(CLOCK_50), .rst_n(rst_n), .in(SW[9]), .out(SW9_deb));
+    // red red_inst9(.clk(CLOCK_50), .rst_n(rst_n), .in(SW9_deb), .out(SW9_red));
+
+    // debouncer deb8(.clk(CLOCK_50), .rst_n(rst_n), .in(SW[8]), .out(SW8_deb));
+    // red red_inst8(.clk(CLOCK_50), .rst_n(rst_n), .in(SW8_deb), .out(SW8_red));
+
+    // debouncer deb7(.clk(CLOCK_50), .rst_n(rst_n), .in(SW[7]), .out(SW7_deb));
+    // red red_inst7(.clk(CLOCK_50), .rst_n(rst_n), .in(SW7_deb), .out(SW7_red));
+
+    // debouncer deb6(.clk(CLOCK_50), .rst_n(rst_n), .in(SW[7]), .out(SW7_deb));
+    // red red_inst6(.clk(CLOCK_50), .rst_n(rst_n), .in(SW7_deb), .out(SW7_red));
+
+    // debouncer deb5(.clk(CLOCK_50), .rst_n(rst_n), .in(SW[5]), .out(SW5_deb));
+    // red red_inst5(.clk(CLOCK_50), .rst_n(rst_n), .in(SW5_deb), .out(SW5_red));
+
+    // debouncer deb4(.clk(CLOCK_50), .rst_n(rst_n), .in(SW[4]), .out(SW4_deb));
+    // red red_inst4(.clk(CLOCK_50), .rst_n(rst_n), .in(SW4_deb), .out(SW4_red));
+
+    // debouncer deb3(.clk(CLOCK_50), .rst_n(rst_n), .in(SW[3]), .out(SW3_deb));
+    // red red_inst3(.clk(CLOCK_50), .rst_n(rst_n), .in(SW3_deb), .out(SW3_red));
+
+    // debouncer deb2(.clk(CLOCK_50), .rst_n(rst_n), .in(SW[2]), .out(SW2_deb));
+    // red red_inst2(.clk(CLOCK_50), .rst_n(rst_n), .in(SW2_deb), .out(SW2_red));
+
+    // debouncer deb1(.clk(CLOCK_50), .rst_n(rst_n), .in(SW[1]), .out(SW1_deb));
+    // red red_inst1(.clk(CLOCK_50), .rst_n(rst_n), .in(SW1_deb), .out(SW1_red));
     
-    top #(
-      .DIVISOR(50_000_000),
-      .FILE_NAME("mem_init.mif"),
-      .ADDR_WIDTH(6),
-      .DATA_WIDTH(16)
-    ) top_inst (
-      .clk(CLOCK_50),
-      .kbd({PS2_DAT, PS2_CLK}),
-      .btn(~KEY[2:0]),
-      .sw(SW[9:0]),
-      .mnt({VGA_HS, VGA_VS, VGA_R, VGA_G, VGA_B}),
-      .led(LEDR[9:0]),
-      .hex({HEX5, HEX4, HEX1, HEX0})
+    // debouncer deb0(.clk(CLOCK_50), .rst_n(rst_n), .in(SW[0]), .out(SW0_deb));
+    // red red_inst0(.clk(CLOCK_50), .rst_n(rst_n), .in(SW0_deb), .out(SW0_red));
+
+
+    top top_inst (
+        .clk   (CLOCK_50),
+        .rst_n (SW[9]),
+        .btn   (~KEY[2:0]),
+        .sw    (SW[9:0]),
+        .led   (LEDR[9:0]),
+        .hex   ({HEX3, HEX2, HEX1, HEX0})
     );
+
+
 
 endmodule

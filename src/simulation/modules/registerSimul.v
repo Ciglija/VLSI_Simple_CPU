@@ -1,4 +1,4 @@
-module register(
+module registerSimul (
     clk, 
     rst_n, 
     ld,

@@ -3,7 +3,7 @@ module top;
     reg[3:0] a, b;
     reg[2:0] oc;
     wire[3:0] f;
-    alu alu_inst(.oc(oc), .a(a), .b(b), .f(f));
+    aluSimul alu_inst(.oc(oc), .a(a), .b(b), .f(f));
     integer i;
     integer j;
     integer op;
@@ -11,7 +11,7 @@ module top;
     reg clk, rst_n, ld, inc, dec, sr, ir, sl, il;
     reg [3:0] in;
     wire [3:0] out;
-    register reg_inst(.clk(clk), .rst_n(rst_n), .ld(ld), .in(in), .inc(inc), .dec(dec), .sr(sr), .ir(ir), .sl(sl), .il(il), .out(out));
+    registerSimul reg_inst(.clk(clk), .rst_n(rst_n), .ld(ld), .in(in), .inc(inc), .dec(dec), .sr(sr), .ir(ir), .sl(sl), .il(il), .out(out));
     
     task test_alu;
     begin

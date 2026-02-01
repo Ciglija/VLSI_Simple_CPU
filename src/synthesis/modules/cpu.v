@@ -211,7 +211,7 @@ always @(*) begin
 
     we = 0;
     alu_op = 3'b000; alu_src_a = 0; alu_src_b = 0;
-    status = 0;
+    status = 1'b0;
 
     case(state_reg)
         reset: begin
@@ -315,8 +315,16 @@ always @(*) begin
 
                 OPC_IN: begin
                     mar_ld = 1'b1; mar_in = src_addr1_next;
-                    status = 1'b1;
-                    state_next = (src_addr1_next != 0) ? in_op_execute1 : execute;
+                    if (control) begin  // If keyboard input is available
+                        status = 1'b1;  // Acknowledge we received the input
+                        state_next = in_op_execute1;
+                        //waiting_for_input = 1'b0;
+                    end else begin
+                     // Wait for keyboard input
+                        status = 1'b1;  // Indicate CPU is ready for input
+                        state_next = execute;  // Stay in execute state to keep checking
+                        //waiting_for_input = 1'b1;
+                    end
                 end
 
                 OPC_OUT: begin
@@ -404,10 +412,12 @@ always @(*) begin
         in_op_execute1: begin
             mdr_ld = 1'b1; mdr_in = in;
             state_next = in_op_execute2;
+            waiting_for_input = 1'b0;
+
         end
 
         in_op_execute2: begin
-            we = 1'b1; status = 1'b0;
+            we = 1'b1;
             state_next = increment_pc;
         end
 

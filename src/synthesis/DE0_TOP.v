@@ -211,17 +211,19 @@ module DE0_TOP
 	//=======================================================
 	
 	top #(
-	    .DIVISOR(50_000_000),
-	    .FILE_NAME("mem_init.mif"),
-	    .ADDR_WIDTH(6),
-	    .DATA_WIDTH(16)
+		.DIVISOR(50_000_00),
+		.FILE_NAME("mem_init.mif"),
+		.ADDR_WIDTH(6),
+		.DATA_WIDTH(16)
 	) top_inst (
-	    .clk   (CLOCK_50),
-	    .rst_n (SW[9]),
-	    .btn   (~BUTTON[2:0]),
-	    .sw    (SW[9:0]),
-	    .led   (LEDG[9:0]),
-	    .hex   ({HEX3_D, HEX2_D, HEX1_D, HEX0_D})
+		.clk(CLOCK_50),
+		.kbd({PS2_KBDAT, PS2_KBCLK}),
+		.btn(~BUTTON[2:0]),
+		.sw(SW[9:0]),
+		.rst_n(SW[9]),
+		.mnt({VGA_HS, VGA_VS, VGA_R, VGA_G, VGA_B}),
+		.led(LEDG[9:0]),
+		.hex({HEX3_D, HEX2_D, HEX1_D, HEX0_D})
 	);
 
 

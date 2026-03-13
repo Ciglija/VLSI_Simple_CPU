@@ -1,0 +1,2 @@
+../src/simulation/modules/registerSimul.v
+../src/simulation/top.sv

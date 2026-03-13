@@ -117,7 +117,7 @@ localparam wait_mem8      = 6'd42;
 localparam wait_mem9      = 6'd43;
 localparam wait_mem10     = 6'd44;
 localparam stopped        = 6'd45;
-localparam increment_pc        = 6'd46;
+localparam increment_pc   = 6'd46;
 
 // =====================
 // OPCODES

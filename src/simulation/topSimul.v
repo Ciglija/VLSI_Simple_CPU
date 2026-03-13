@@ -1,4 +1,4 @@
-module top;
+module topSimul;
     
     reg[3:0] a, b;
     reg[2:0] oc;

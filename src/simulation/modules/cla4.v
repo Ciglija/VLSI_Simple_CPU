@@ -9,6 +9,7 @@ module cla4 (
     wire [3:0] G;       //Generate
     wire [3:0] P;       //Propagate
     wire [4:0] C;       //Carry
+    wire [3:0] fa_cout_unused;
 
     assign C[0] = Cin;  //Ulazni Carry bit
 
@@ -34,10 +35,10 @@ module cla4 (
 
     assign C[4] = G[3] + P[3]*G[2] + P[3]*P[2]*G[1] + P[3]*P[2]*P[1]*G[0] + P[3]*P[2]*P[1]*P[0]*C[0];
 
-    full_adder fa0 (.A(A[0]), .B(B[0]), .Cin(C[0]), .S(S[0]));
-    full_adder fa1 (.A(A[1]), .B(B[1]), .Cin(C[1]), .S(S[1]));
-    full_adder fa2 (.A(A[2]), .B(B[2]), .Cin(C[2]), .S(S[2]));
-    full_adder fa3 (.A(A[3]), .B(B[3]), .Cin(C[3]), .S(S[3]));
+    full_adder fa0 (.A(A[0]), .B(B[0]), .Cin(C[0]), .S(S[0]), .Cout(fa_cout_unused[0]));
+    full_adder fa1 (.A(A[1]), .B(B[1]), .Cin(C[1]), .S(S[1]), .Cout(fa_cout_unused[1]));
+    full_adder fa2 (.A(A[2]), .B(B[2]), .Cin(C[2]), .S(S[2]), .Cout(fa_cout_unused[2]));
+    full_adder fa3 (.A(A[3]), .B(B[3]), .Cin(C[3]), .S(S[3]), .Cout(fa_cout_unused[3]));
 
     assign Cout = C[4];
 endmodule
